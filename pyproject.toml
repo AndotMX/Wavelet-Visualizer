@@ -1,0 +1,58 @@
+[project]
+name = "wavelet-visualizer"
+version = "0.1.0"
+description = "Visualizer tool for CWT"
+readme = "README.md"
+authors = [
+    { name = "AndotMX", email = "158499523+AndotMX@users.noreply.github.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "fcwt>=0.1.18",
+    "matplotlib>=3.11.2",
+    "pyqt6>=6.12.1",
+    "pyqtgraph>=0.14.0",
+    "pyqtwaitingspinner>=1.2.6",
+    "soundfile>=0.14.0",
+]
+
+[project.scripts]
+wavelet-visualizer = "wavelet_visualizer:main"
+
+[build-system]
+requires = ["uv_build>=0.13.4,<0.14.0"]
+build-backend = "uv_build"
+
+
+[tool.ruff]
+line-length = 100
+lint.select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "N",   # pep8-naming
+    "B",   # flake8-bugbear
+    "C90", # complexity
+    "SIM", # simplify
+    "UP",  # pyupgrade
+    "I",   # isort
+]
+
+lint.ignore = [
+    "E501",  # line too long (handled by formatter)
+    "F403",  # 'from module import *' used; unable to detect undefined names
+]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+"ui_*.py" = ["E501", "N", "D", "ANN"]
+
+[tool.ty.src]
+exclude = [
+    "src/**"
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]
